@@ -1,0 +1,59 @@
+<form
+  [formGroup]="tareaForm"
+  (ngSubmit)="addTarea()"
+  class="bg-white rounded-4 shadow-lg p-5 border border-light"
+>
+  <h2 class="h3 fw-semibold text-dark mb-4 d-flex align-items-center gap-2">
+    <span class="material-symbols-outlined text-primary">add_task</span>
+    Agregar nueva tarea
+  </h2>
+
+  <div class="mb-3">
+    <label class="form-label fw-medium text-muted mb-1">Título</label>
+    <input
+      type="text"
+      formControlName="titulo"
+      placeholder="Ej. Comprar materiales"
+      class="form-control"
+    />
+    <p
+      *ngIf="tareaForm.get('titulo')?.invalid && tareaForm.get('titulo')?.touched"
+      class="text-danger small mt-1"
+    >
+      El título es obligatorio
+    </p>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-medium text-muted mb-1">Descripción</label>
+    <textarea
+      formControlName="descripcion"
+      rows="3"
+      placeholder="Agrega detalles sobre la tarea..."
+      class="form-control"
+      style="resize: none"
+    ></textarea>
+    <p
+      *ngIf="
+        tareaForm.get('descripcion')?.invalid &&
+        tareaForm.get('descripcion')?.touched
+      "
+      class="text-danger small mt-1"
+    >
+      La descripción es obligatoria
+    </p>
+  </div>
+
+  <div class="pt-2">
+    <button
+      type="submit"
+      [disabled]="tareaForm.invalid"
+      class="w-100 btn btn-primary btn-lg fw-semibold"
+    >
+      <span class="material-symbols-outlined align-middle small me-1">
+        add_circle
+      </span>
+      Agregar tarea
+    </button>
+  </div>
+</form>

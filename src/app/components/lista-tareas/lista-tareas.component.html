@@ -1,0 +1,91 @@
+<section class="bg-white rounded-4 shadow-lg p-5 border border-light">
+  <h2 class="h3 fw-semibold mb-5 text-dark d-flex align-items-center gap-2">
+    <span class="material-symbols-outlined text-primary">list_alt</span>
+    Listado de Tareas
+  </h2>
+
+  <div class="table-responsive rounded-3 border">
+    <table class="table table-hover table-bordered align-middle mb-0">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="text-start px-4 py-3 fw-medium">Título</th>
+          <th class="text-start px-4 py-3 fw-medium">Descripción</th>
+          <th class="text-center px-4 py-3 fw-medium">Estado</th>
+          <th class="text-center px-4 py-3 fw-medium">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let tarea of tareas$ | async">
+          <td class="px-4 py-2">
+            <input
+              *ngIf="editandoId === tarea.id"
+              [(ngModel)]="tareaEdit.titulo"
+              class="form-control form-control-sm"
+            />
+            <span *ngIf="editandoId !== tarea.id" class="fw-medium text-dark">
+              {{ tarea.titulo }}
+            </span>
+          </td>
+
+          <td class="px-4 py-2">
+            <input
+              *ngIf="editandoId === tarea.id"
+              [(ngModel)]="tareaEdit.descripcion"
+              class="form-control form-control-sm"
+            />
+            <span *ngIf="editandoId !== tarea.id" class="text-muted">
+              {{ tarea.descripcion }}
+            </span>
+          </td>
+
+          <td class="px-4 py-2 text-center">
+            <span
+              class="badge rounded-pill fs-6"
+              [ngClass]="{
+                'text-bg-success': tarea.completada,
+                'text-bg-danger': !tarea.completada
+              }"
+            >
+              {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+            </span>
+          </td>
+
+          <td class="px-4 py-2 text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button
+                *ngIf="editandoId !== tarea.id"
+                (click)="iniciarEdicion(tarea)"
+                class="btn btn-warning btn-sm text-white"
+              >
+                Editar
+              </button>
+
+              <button
+                *ngIf="editandoId === tarea.id"
+                (click)="guardarCambios()"
+                class="btn btn-success btn-sm"
+              >
+                Guardar
+              </button>
+
+              <button
+                (click)="deleteTarea(tarea.id)"
+                class="btn btn-danger btn-sm"
+              >
+                Eliminar
+              </button>
+
+              <button
+                (click)="toggleCompletion(tarea.id)"
+                class="btn btn-info btn-sm text-white"
+              >
+                {{ tarea.completada ? 'Desmarcar' : 'Completar' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
